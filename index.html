@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosso Café ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(to bottom, #f8e1e7, #f5e6d3);
+    overflow: hidden;
+}
+
+/* Telas */
+.tela {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.ativa {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* Botão */
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    background-color: #c94f7c;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background-color: #a83b64;
+}
+
+/* Casa */
+.casa {
+    position: relative;
+    width: 320px;
+    height: 250px;
+    background-color: #fff0f5;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    animation: aparecer 1s ease-in-out;
+}
+
+@keyframes aparecer {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.mesa {
+    width: 180px;
+    height: 20px;
+    background-color: #8b4513;
+    position: absolute;
+    bottom: 80px;
+    left: 70px;
+}
+
+.cadeira {
+    width: 60px;
+    height: 60px;
+    background-color: #d2691e;
+    position: absolute;
+    bottom: 30px;
+    left: 130px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.cadeira:hover {
+    transform: scale(1.1);
+}
+
+/* Cena final */
+.mesa-final {
+    width: 200px;
+    height: 20px;
+    background-color: #8b4513;
+    margin-top: 40px;
+}
+
+.comida {
+    font-size: 28px;
+    animation: flutuar 2s infinite ease-in-out;
+}
+
+@keyframes flutuar {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.mensagem {
+    margin-top: 20px;
+    font-size: 22px;
+    color: #c94f7c;
+    animation: aparecer 2s ease-in-out;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Tela 1 -->
+<div class="tela ativa" id="tela1">
+    <h1>☕ Vamos tomar um café juntinhos?</h1>
+    <button onclick="irParaCasa()">Claro que sim ❤️</button>
+</div>
+
+<!-- Tela 2 -->
+<div class="tela" id="tela2">
+    <h2>🏠 Nossa casinha</h2>
+    <div class="casa">
+        <div class="mesa"></div>
+        <div class="cadeira" onclick="irParaMesa()"></div>
+    </div>
+    <p>Clique na cadeira para sentar comigo 💕</p>
+</div>
+
+<!-- Tela 3 -->
+<div class="tela" id="tela3">
+    <h2>🍞☕ Nosso momento</h2>
+    <div class="mesa-final"></div>
+    <div class="comida">🍞 ☕</div>
+    <div class="mensagem">Nada melhor que café e você comigo ❤️</div>
+</div>
+
+<script>
+function irParaCasa() {
+    document.getElementById("tela1").classList.remove("ativa");
+    document.getElementById("tela2").classList.add("ativa");
+}
+
+function irParaMesa() {
+    document.getElementById("tela2").classList.remove("ativa");
+    document.getElementById("tela3").classList.add("ativa");
+}
+</script>
+
+</body>
+</html>
